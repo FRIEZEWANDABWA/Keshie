@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ArrowDown, Play } from 'lucide-react'
+import Link from 'next/link'
 
 export function Hero() {
   const stats = [
@@ -69,14 +70,18 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <button className="btn-primary flex items-center gap-2">
-                View My Work
-                <ArrowDown size={20} />
-              </button>
-              <button className="btn-secondary flex items-center gap-2">
-                <Play size={20} />
-                Watch Introduction
-              </button>
+              <Link href="/portfolio">
+                <button className="btn-primary flex items-center gap-2">
+                  View My Work
+                  <ArrowDown size={20} />
+                </button>
+              </Link>
+              <Link href="/about">
+                <button className="btn-secondary flex items-center gap-2">
+                  <Play size={20} />
+                  Learn More
+                </button>
+              </Link>
             </motion.div>
 
             {/* Stats */}

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { useState } from 'react'
 import { ExternalLink, Camera, MessageSquare } from 'lucide-react'
+import Link from 'next/link'
 
 export function Portfolio() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
@@ -207,9 +208,11 @@ export function Portfolio() {
           <p className="text-cool-grey mb-6 max-w-2xl mx-auto">
             Explore detailed case studies and additional projects in my comprehensive portfolio.
           </p>
-          <button className="btn-primary">
-            View Full Portfolio
-          </button>
+          <Link href="/contact">
+            <button className="btn-primary">
+              Discuss Your Project
+            </button>
+          </Link>
         </motion.div>
       </div>
     </section>

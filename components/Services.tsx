@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { MessageSquare, Target, Users, PenTool, Camera, TrendingUp } from 'lucide-react'
+import Link from 'next/link'
 
 export function Services() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
@@ -107,13 +108,15 @@ export function Services() {
                   ))}
                 </ul>
                 
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="mt-6 w-full bg-transparent border border-emerald-green text-emerald-green hover:bg-emerald-green hover:text-white py-3 px-6 rounded-lg font-medium transition-all duration-300"
-                >
-                  Learn More
-                </motion.button>
+                <Link href="/contact">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="mt-6 w-full bg-transparent border border-emerald-green text-emerald-green hover:bg-emerald-green hover:text-white py-3 px-6 rounded-lg font-medium transition-all duration-300"
+                  >
+                    Get Started
+                  </motion.button>
+                </Link>
               </div>
             </motion.div>
           ))}
@@ -134,12 +137,16 @@ export function Services() {
             your brand and achieve your business goals.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="btn-primary">
-              Schedule Consultation
-            </button>
-            <button className="btn-secondary">
-              View Portfolio
-            </button>
+            <Link href="/contact">
+              <button className="btn-primary">
+                Schedule Consultation
+              </button>
+            </Link>
+            <Link href="/portfolio">
+              <button className="btn-secondary">
+                View Portfolio
+              </button>
+            </Link>
           </div>
         </motion.div>
       </div>

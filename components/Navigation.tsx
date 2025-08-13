@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useTheme } from './ThemeProvider'
+import Link from 'next/link'
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
@@ -17,11 +18,11 @@ export function Navigation() {
   }, [])
 
   const navItems = [
-    { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#services', label: 'Services' },
-    { href: '#portfolio', label: 'Portfolio' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About' },
+    { href: '/services', label: 'Services' },
+    { href: '/portfolio', label: 'Portfolio' },
+    { href: '/contact', label: 'Contact' },
   ]
 
   return (
@@ -44,14 +45,14 @@ export function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <motion.a
-                key={item.href}
-                href={item.href}
-                whileHover={{ scale: 1.1 }}
-                className="text-soft-white hover:text-emerald-green transition-colors duration-300 font-medium"
-              >
-                {item.label}
-              </motion.a>
+              <Link key={item.href} href={item.href}>
+                <motion.span
+                  whileHover={{ scale: 1.1 }}
+                  className="text-soft-white hover:text-emerald-green transition-colors duration-300 font-medium cursor-pointer"
+                >
+                  {item.label}
+                </motion.span>
+              </Link>
             ))}
             <button
               onClick={toggleTheme}
@@ -86,14 +87,14 @@ export function Navigation() {
             className="md:hidden py-4 border-t border-cool-grey/20"
           >
             {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="block py-2 text-soft-white hover:text-emerald-green transition-colors duration-300"
-              >
-                {item.label}
-              </a>
+              <Link key={item.href} href={item.href}>
+                <span
+                  onClick={() => setIsOpen(false)}
+                  className="block py-2 text-soft-white hover:text-emerald-green transition-colors duration-300 cursor-pointer"
+                >
+                  {item.label}
+                </span>
+              </Link>
             ))}
           </motion.div>
         )}
