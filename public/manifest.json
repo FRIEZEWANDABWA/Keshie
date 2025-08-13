@@ -1,0 +1,21 @@
+{
+  "name": "Keshie Muchai - Communications & Marketing Professional",
+  "short_name": "Keshie Muchai",
+  "description": "Strategic communications leader with creative advantage",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#50C878",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
