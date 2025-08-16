@@ -93,10 +93,10 @@ export function Portfolio() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
             My <span className="text-emerald-green">Portfolio</span>
           </h2>
-          <p className="text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-base sm:text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed mb-8">
             A showcase of strategic communications projects and creative photography work 
             that demonstrate measurable impact and visual excellence.
           </p>
@@ -120,7 +120,7 @@ export function Portfolio() {
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredProjects.map((project, index) => (
             <motion.div
               key={project.id}

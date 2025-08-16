@@ -84,13 +84,13 @@ export function Navigation() {
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="md:hidden py-4 border-t border-cool-grey/20"
+            className="md:hidden py-4 border-t border-cool-grey/20 bg-charcoal/95 backdrop-blur-md"
           >
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <span
                   onClick={() => setIsOpen(false)}
-                  className="block py-2 text-soft-white hover:text-emerald-green transition-colors duration-300 cursor-pointer"
+                  className="block py-3 px-2 text-soft-white hover:text-emerald-green transition-colors duration-300 cursor-pointer min-h-[44px] flex items-center"
                 >
                   {item.label}
                 </span>

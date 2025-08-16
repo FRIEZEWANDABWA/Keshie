@@ -51,10 +51,10 @@ export function About() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
             About <span className="text-emerald-green">Keshie</span>
           </h2>
-          <p className="text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed">
             A passionate communications professional with a creative edge, combining strategic thinking 
             with visual storytelling to create impactful brand experiences.
           </p>
@@ -67,7 +67,7 @@ export function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-6"
           >
-            <h3 className="text-2xl font-heading font-semibold text-soft-white">
+            <h3 className="text-xl sm:text-2xl font-heading font-semibold text-soft-white">
               Strategic Communications Leader
             </h3>
             <p className="text-cool-grey leading-relaxed">
@@ -124,12 +124,12 @@ export function About() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="space-y-8"
         >
-          <h3 className="text-3xl font-heading font-bold text-center text-soft-white mb-12">
+          <h3 className="text-2xl sm:text-3xl font-heading font-bold text-center text-soft-white mb-12">
             Career <span className="text-emerald-green">Journey</span>
           </h3>
           
           <div className="relative">
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-emerald-green/30"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-emerald-green/30 hidden sm:block"></div>
             
             {timeline.map((item, index) => (
               <motion.div
@@ -139,9 +139,9 @@ export function About() {
                 transition={{ duration: 0.6, delay: 0.8 + index * 0.2 }}
                 className={`relative flex items-center ${
                   index % 2 === 0 ? 'justify-start' : 'justify-end'
-                } mb-12`}
+                } mb-8 sm:mb-12`}
               >
-                <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                <div className={`w-full sm:w-5/12 ${index % 2 === 0 ? 'sm:pr-8 sm:text-right' : 'sm:pl-8 sm:text-left'} px-4 sm:px-0`}>
                   <div className="bg-charcoal/80 p-6 rounded-xl border border-cool-grey/20 card-hover">
                     <div className="text-emerald-green font-bold text-lg mb-2">{item.year}</div>
                     <h4 className="font-heading font-semibold text-soft-white mb-1">{item.title}</h4>
@@ -150,7 +150,7 @@ export function About() {
                   </div>
                 </div>
                 
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-emerald-green rounded-full border-4 border-charcoal"></div>
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-emerald-green rounded-full border-4 border-charcoal hidden sm:block"></div>
               </motion.div>
             ))}
           </div>

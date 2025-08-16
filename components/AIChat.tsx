@@ -18,18 +18,23 @@ export function AIChat() {
   const [isListening, setIsListening] = useState(false)
 
   const quickReplies = [
-    "Tell me about Keshie's services",
-    "What's her experience?",
-    "How can I get in touch?",
-    "Show me her portfolio"
+    "What services do you offer?",
+    "Tell me about your experience",
+    "What are your rates?",
+    "How long do projects take?",
+    "How can I contact Keshie?",
+    "Show me portfolio examples"
   ]
 
   const botResponses = {
-    services: "Keshie offers comprehensive communications and marketing services including strategic communications, campaign development, media relations, content creation, and brand storytelling photography. Would you like to know more about any specific service?",
-    experience: "Keshie has 6+ years of experience in corporate communications, brand strategy, and media relations. She's worked across corporate, non-profit, and creative sectors, with notable experience at KOFISI and various strategic communications roles.",
-    contact: "You can reach Keshie through the contact form on this website, email her at hello@keshiemuchai.com, or connect on LinkedIn. She's based in Nairobi, Kenya but works with clients globally.",
-    portfolio: "Keshie's portfolio includes successful brand strategy campaigns, corporate communications overhauls, non-profit awareness campaigns, and professional photography projects. You can view detailed case studies in the Portfolio section above.",
-    default: "That's a great question! For detailed information about Keshie's work and services, I'd recommend checking out the relevant sections on this website or getting in touch directly through the contact form."
+    services: "Keshie offers 6 key services:\n\n🎯 Communications Strategy - Brand messaging & stakeholder engagement\n📈 Marketing Campaign Development - End-to-end campaign creation\n👥 Media Relations - Press coverage & public perception management\n✍️ Content Creation & Copywriting - Compelling content across platforms\n📸 Photography for Brand Storytelling - Professional visual content\n💻 Digital Communications - Social media & online reputation\n\nWhich service interests you most?",
+    experience: "Keshie brings 6+ years of strategic communications expertise:\n\n• 2018: Started as Communications Specialist in corporate sector\n• 2020: Led marketing campaigns in non-profit sector\n• 2022: Senior Communications Manager at KOFISI\n• 2024: Independent communications consultant\n\nHer unique blend of strategic thinking + creative photography sets her apart. Want to know about specific achievements?",
+    contact: "Ready to connect? Here are the best ways:\n\n📧 Email: hello@keshiemuchai.com\n💼 LinkedIn: linkedin.com/in/keshiemuchai\n📍 Location: Nairobi, Kenya (works globally)\n📝 Contact form: Available on this website\n\nI can help you get started - what type of project are you considering?",
+    portfolio: "Keshie's portfolio showcases measurable impact:\n\n📊 KOFISI Brand Strategy: 150% increase in brand awareness\n🏢 Corporate Communications: 40% improvement in employee engagement\n🎗️ Non-Profit Campaign: 300% increase in donations\n📸 Executive Portraits & Brand Photography\n\nWant to see specific case studies or discuss your project?",
+    pricing: "Project investment varies by scope:\n\n• Strategy Consultation: Starting from $500\n• Campaign Development: $2,000 - $10,000\n• Photography Sessions: $300 - $1,500\n• Retainer Services: Custom packages available\n\nI'd recommend scheduling a free consultation to discuss your specific needs and get accurate pricing.",
+    timeline: "Typical project timelines:\n\n⚡ Brand messaging: 1-2 weeks\n📋 Communications strategy: 2-4 weeks\n📸 Photography session: 1-2 weeks\n🚀 Campaign development: 3-6 weeks\n\nUrgent projects can be expedited. What's your timeline?",
+    location: "Keshie is based in Nairobi, Kenya but serves clients globally:\n\n🌍 Remote consultations via video calls\n✈️ Travel available for photography projects\n🕐 Flexible scheduling across time zones\n💻 Digital collaboration tools for seamless project management\n\nDistance is no barrier to great work!",
+    default: "I'm here to help you learn about Keshie's communications and marketing expertise! I can answer questions about:\n\n• Services & pricing\n• Experience & portfolio\n• Project timelines\n• How to get started\n\nWhat would you like to know?"
   }
 
   const handleSendMessage = () => {
@@ -44,19 +49,29 @@ export function AIChat() {
 
     setMessages(prev => [...prev, newMessage])
     
-    // Simple bot response logic
+    // Enhanced AI response logic
     setTimeout(() => {
       let response = botResponses.default
       const message = inputMessage.toLowerCase()
       
-      if (message.includes('service') || message.includes('what do') || message.includes('offer')) {
+      if (message.includes('service') || message.includes('what do') || message.includes('offer') || message.includes('help with')) {
         response = botResponses.services
-      } else if (message.includes('experience') || message.includes('background') || message.includes('years')) {
+      } else if (message.includes('experience') || message.includes('background') || message.includes('years') || message.includes('qualification')) {
         response = botResponses.experience
-      } else if (message.includes('contact') || message.includes('reach') || message.includes('touch')) {
+      } else if (message.includes('contact') || message.includes('reach') || message.includes('touch') || message.includes('email') || message.includes('phone')) {
         response = botResponses.contact
-      } else if (message.includes('portfolio') || message.includes('work') || message.includes('project')) {
+      } else if (message.includes('portfolio') || message.includes('work') || message.includes('project') || message.includes('case study') || message.includes('example')) {
         response = botResponses.portfolio
+      } else if (message.includes('price') || message.includes('cost') || message.includes('rate') || message.includes('budget') || message.includes('fee')) {
+        response = botResponses.pricing
+      } else if (message.includes('time') || message.includes('deadline') || message.includes('duration') || message.includes('when') || message.includes('how long')) {
+        response = botResponses.timeline
+      } else if (message.includes('location') || message.includes('where') || message.includes('nairobi') || message.includes('kenya') || message.includes('remote')) {
+        response = botResponses.location
+      } else if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+        response = "Hello! 👋 I'm Keshie's AI assistant. I'm here to help you learn about her communications and marketing services. What would you like to know?"
+      } else if (message.includes('thank') || message.includes('thanks')) {
+        response = "You're welcome! 😊 Feel free to ask me anything else about Keshie's services, or use the contact form to get in touch directly."
       }
 
       const botMessage = {
@@ -91,7 +106,7 @@ export function AIChat() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-green hover:bg-emerald-green/90 rounded-full flex items-center justify-center shadow-lg transition-colors"
+        className="fixed bottom-4 right-4 z-50 w-12 h-12 sm:w-14 sm:h-14 bg-emerald-green hover:bg-emerald-green/90 rounded-full flex items-center justify-center shadow-lg transition-colors"
       >
         {isOpen ? <X className="text-white" size={24} /> : <MessageCircle className="text-white" size={24} />}
       </motion.button>
@@ -103,7 +118,7 @@ export function AIChat() {
             initial={{ opacity: 0, y: 100, scale: 0.8 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 100, scale: 0.8 }}
-            className="fixed bottom-24 right-6 z-40 w-80 h-96 bg-charcoal/95 backdrop-blur-md rounded-xl border border-cool-grey/20 shadow-2xl flex flex-col"
+            className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 z-40 sm:w-80 w-full max-w-sm mx-auto sm:mx-0 h-96 bg-charcoal/95 backdrop-blur-md rounded-xl border border-cool-grey/20 shadow-2xl flex flex-col"
           >
             {/* Chat Header */}
             <div className="p-4 border-b border-cool-grey/20">

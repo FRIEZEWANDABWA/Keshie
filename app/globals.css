@@ -48,11 +48,11 @@
   }
   
   .btn-primary {
-    @apply bg-emerald-green hover:bg-emerald-green/90 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105;
+    @apply bg-emerald-green hover:bg-emerald-green/90 text-white px-4 sm:px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 min-h-[44px] text-sm sm:text-base;
   }
   
   .btn-secondary {
-    @apply border-2 border-emerald-green text-emerald-green hover:bg-emerald-green hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    @apply border-2 border-emerald-green text-emerald-green hover:bg-emerald-green hover:text-white px-4 sm:px-6 py-3 rounded-lg font-medium transition-all duration-300 min-h-[44px] text-sm sm:text-base;
   }
   
   .card-hover {

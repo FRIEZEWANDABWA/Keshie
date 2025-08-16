@@ -98,16 +98,16 @@ export function Contact() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
             Let's <span className="text-emerald-green">Connect</span>
           </h2>
-          <p className="text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed">
             Ready to transform your brand through strategic communications? 
             Let's discuss how we can work together to achieve your goals.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
           {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -120,7 +120,7 @@ export function Contact() {
             </h3>
             
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
                   <label className="block text-sm font-medium text-cool-grey mb-2">
                     Full Name *
@@ -152,7 +152,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
                   <label className="block text-sm font-medium text-cool-grey mb-2">
                     Company/Organization

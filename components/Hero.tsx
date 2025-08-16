@@ -33,7 +33,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-5xl lg:text-7xl font-heading font-bold leading-tight"
+              className="text-3xl sm:text-5xl lg:text-7xl font-heading font-bold leading-tight"
             >
               <span className="text-emerald-green">Keshie</span>{' '}
               <span className="text-soft-white">Muchai</span>
@@ -45,10 +45,10 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="space-y-4"
             >
-              <h2 className="text-2xl lg:text-3xl font-heading text-cool-grey">
+              <h2 className="text-lg sm:text-2xl lg:text-3xl font-heading text-cool-grey">
                 Communications & Marketing Professional
               </h2>
-              <h3 className="text-xl text-emerald-green font-medium">
+              <h3 className="text-base sm:text-xl text-emerald-green font-medium">
                 Storyteller • Brand Strategist • Creative Visionary
               </h3>
             </motion.div>
@@ -57,7 +57,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="text-lg text-cool-grey leading-relaxed max-w-2xl"
+              className="text-sm sm:text-lg text-cool-grey leading-relaxed max-w-2xl"
             >
               Transforming brands through strategic communications, compelling storytelling, 
               and creative excellence. With 6+ years of experience in corporate communications, 
@@ -89,14 +89,14 @@ export function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1 }}
-              className="grid grid-cols-3 gap-8 pt-8 border-t border-cool-grey/20"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-cool-grey/20"
             >
               {stats.map((stat, index) => (
                 <div key={index} className="text-center">
-                  <div className="text-3xl font-heading font-bold text-emerald-green">
+                  <div className="text-2xl sm:text-3xl font-heading font-bold text-emerald-green">
                     {stat.number}
                   </div>
-                  <div className="text-sm text-cool-grey mt-1">
+                  <div className="text-xs sm:text-sm text-cool-grey mt-1">
                     {stat.label}
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 hidden sm:block"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}

@@ -64,16 +64,16 @@ export function Services() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-bold text-soft-white mb-6">
             My <span className="text-emerald-green">Services</span>
           </h2>
-          <p className="text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-xl text-cool-grey max-w-3xl mx-auto leading-relaxed">
             Comprehensive communications and marketing solutions tailored to elevate your brand 
             and achieve your business objectives.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {services.map((service, index) => (
             <motion.div
               key={index}
